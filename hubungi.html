@@ -17,8 +17,21 @@
 </div></header>
 <div class="judul"><div><h1>Hubungi Kami</h1><p>Kami senang mendengar dari Anda</p></div></div>
 <main>
-<h2>Kontak</h2>
-<p>Email: halt.caffe@gmail.com<br>WhatsApp: 0812-0000-0000<br>Instagram: @haltcaffe</p>
+<h2>Nama Kelompok</h2>
+<div class="grid">
+  <div class="box">
+    <h3>Rifqi Mukti Firjatullah</h3>
+    <small>25120018</small>
+    <p style="margin-top:10px"><b>KONTAK</b><br>
+    Email: <a href="mailto:rifqimukti99@gmail.com">rifqimukti99@gmail.com</a><br>
+    WhatsApp: <a href="https://wa.me/628233889423">0823-3889-423</a><br>
+    Instagram: <a href="https://instagram.com/rffqiii">@rffqiii</a></p>
+  </div>
+  <div class="box">
+    <h3>Dave Ferdinand Luys</h3>
+    <small>25120016</small>
+  </div>
+</div>
 
 <h2>Buku tamu</h2>
 <div id="notif" role="status" hidden></div>
@@ -56,4 +69,19 @@ function muatDaftar(){
 document.getElementById('formTamu').addEventListener('submit',function(e){
   e.preventDefault();
   if(URL_SCRIPT.indexOf('GANTI')===0){notif('Buku tamu belum dihubungkan ke Google Sheets.','err');return;}
-  var f=e.target, tombol=document.getElementById('tombol
+  var f=e.target, tombol=document.getElementById('tombol');
+  var data=new URLSearchParams({nama:f.nama.value.trim(),email:f.email.value.trim(),pesan:f.pesan.value.trim()});
+  tombol.disabled=true;tombol.textContent='Mengirim...';
+  fetch(URL_SCRIPT,{method:'POST',mode:'no-cors',body:data}).then(function(){
+    notif('Terima kasih, pesan Anda sudah tersimpan di buku tamu.','ok');
+    f.reset();
+    setTimeout(muatDaftar,1500);
+  }).catch(function(){
+    notif('Pesan belum terkirim. Periksa koneksi internet lalu coba lagi.','err');
+  }).finally(function(){tombol.disabled=false;tombol.textContent='Kirim ke buku tamu';});
+});
+muatDaftar();
+</script>
+<footer>&copy; 2026 HALT CAFFE. Jl. Contoh No. 123, Surabaya. Buka setiap hari 09.00-22.00 WIB.</footer>
+</body>
+</html>
