@@ -9,26 +9,94 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Newsreader:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+/* Desain halaman Tentang Kami */
+.judul{position:relative;overflow:hidden;padding:64px 24px 100px;
+  background:
+    radial-gradient(620px 340px at 82% 40%,#25513f 0%,rgba(22,56,45,0) 65%),
+    linear-gradient(160deg,#1b4535 0%,#16382d 60%,#112c23 100%)}
+.judul::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.07) 1.5px,transparent 1.5px);background-size:26px 26px}
+.judul>div{position:relative;z-index:1}
+.judul .ring{position:absolute;right:-70px;top:-90px;width:420px;height:420px;pointer-events:none}
+.judul .wave{position:absolute;left:0;bottom:-1px;width:100%;height:60px;display:block}
+
+.cerita{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center}
+.kamus{background:var(--putih);border:1px solid var(--garis);border-top:6px solid var(--merah);padding:26px 28px;transform:rotate(2deg);box-shadow:0 18px 34px rgba(22,56,45,.16);max-width:340px;justify-self:center}
+.kamus small{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:2px;color:#5d6b63;font-weight:700;font-size:12px}
+.kamus .kata{display:flex;align-items:center;gap:14px;margin:8px 0 2px}
+.kamus .kata b{font-family:'Bricolage Grotesque',sans-serif;font-size:46px;font-weight:800;color:var(--hijau);line-height:1}
+.kamus .kata i{width:34px;height:34px;background:var(--merah);clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+.kamus em{color:#5d6b63;font-size:16px}
+.kamus p{margin:10px 0 0;font-size:18px}
+
+.angka{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:40px 0 8px}
+.angka div{background:var(--hijau);color:#fff;padding:20px 22px;position:relative;overflow:hidden}
+.angka div::after{content:"";position:absolute;right:-18px;bottom:-18px;width:70px;height:70px;background:rgba(255,255,255,.07);clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+.angka b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:30px;font-weight:800;line-height:1.1}
+.angka span{color:#cfe0d6;font-size:16px}
+
+.visi{background:var(--hijau);color:#fff;padding:36px 36px 36px 76px;position:relative;overflow:hidden;border-left:8px solid var(--merah);max-width:none}
+.visi::before{content:"\201C";position:absolute;left:18px;top:6px;font-family:'Bricolage Grotesque',sans-serif;font-size:100px;font-weight:800;color:rgba(211,54,43,.85);line-height:1}
+.visi p{font-size:23px;line-height:1.5;margin:0;max-width:60ch;position:relative}
+
+.misi{counter-reset:m}
+.misi .box{counter-increment:m;position:relative;padding-top:58px;transition:transform .15s,box-shadow .15s}
+.misi .box:hover{transform:translateY(-3px);box-shadow:0 12px 22px rgba(22,56,45,.12)}
+.misi .box::before{content:"0" counter(m);position:absolute;top:14px;left:22px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:30px;color:var(--merah)}
+
+@media(max-width:760px){.cerita{grid-template-columns:1fr;gap:28px}.kamus{transform:rotate(1deg)}.visi{padding:30px 22px 30px 60px}.visi::before{font-size:76px;left:14px}.visi p{font-size:20px}.judul{padding:48px 24px 90px}}
+@media(prefers-reduced-motion:reduce){.misi .box{transition:none}}
+</style>
 </head>
 <body>
 <header><div class="bar">
 <a class="logo" href="index.html"><span class="oct">HALT</span>HALT CAFFE</a>
 <nav aria-label="Menu utama"><a href="index.html">Beranda</a><a href="tentang.html" class="aktif">Tentang Kami</a><a href="layanan.html">Layanan</a><a href="lokasi.html">Lokasi</a><a href="berita.html">Berita</a><a href="hubungi.html">Hubungi Kami</a></nav>
 </div></header>
-<div class="judul"><div><h1>Tentang Kami</h1><p>Cerita di balik nama HALT</p></div></div>
+
+<div class="judul">
+<svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+  <polygon points="60,4 140,4 196,60 196,140 140,196 60,196 4,140 4,60" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1.2"/>
+  <polygon points="66,26 134,26 174,66 174,134 134,174 66,174 26,134 26,66" fill="none" stroke="rgba(211,54,43,.35)" stroke-width="1" stroke-dasharray="4 5"/>
+</svg>
+<div><h1>Tentang Kami</h1><p>Cerita di balik nama HALT</p></div>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,34 C260,64 520,2 780,28 C1040,54 1240,56 1440,16 L1440,60 L0,60 Z" fill="#f1f3ef"/>
+</svg>
+</div>
+
 <main>
+<div class="cerita">
+<div>
 <h2>Cerita kami</h2>
 <p>Nama HALT berarti berhenti. Kami membuka HALT CAFFE pada 2026 sebagai tempat untuk berhenti sejenak dari tugas, pekerjaan, dan perjalanan, lalu melanjutkannya dengan tenaga baru.</p>
 <p>Kami menyajikan kopi, minuman non-kopi, dan makanan ringan dengan bahan yang kami pilih sendiri dan pelayanan yang ramah.</p>
+</div>
+<div class="kamus" aria-hidden="true">
+<small>KAMUS HALT</small>
+<div class="kata"><b>HALT</b><i></i></div>
+<em>kata kerja</em>
+<p>berhenti sejenak, singgah, lalu lanjut dengan tenaga baru.</p>
+</div>
+</div>
+
+<div class="angka">
+<div><b>2026</b><span>Tahun berdiri</span></div>
+<div><b>10.00-23.00</b><span>Buka setiap hari</span></div>
+<div><b>Rp 12.000</b><span>Menu mulai dari</span></div>
+</div>
+
 <h2>Visi</h2>
-<p>Menjadi kafe tempat singgah favorit bagi mahasiswa, pekerja, dan keluarga.</p>
+<div class="visi"><p>Menjadi kafe tempat singgah favorit bagi mahasiswa, pekerja, dan keluarga.</p></div>
+
 <h2>Misi</h2>
-<div class="grid">
+<div class="grid misi">
 <div class="box"><p>Menyajikan minuman dan makanan yang segar dan konsisten.</p></div>
 <div class="box"><p>Menyediakan ruang yang nyaman untuk bekerja dan bersantai.</p></div>
 <div class="box"><p>Menjaga harga tetap terjangkau.</p></div>
 </div>
 </main>
-<footer>&copy; 2026 HALT CAFFE.Jl. Raya Darmo No. 45, Surabaya, Jawa Timur Buka setiap hari 10.00-23.00 WIB.</footer>
+<footer>&copy; 2026 HALT CAFFE. Jl. Raya Darmo No. 45, Surabaya, Jawa Timur. Buka setiap hari 10.00-23.00 WIB.</footer>
 </body>
 </html>
