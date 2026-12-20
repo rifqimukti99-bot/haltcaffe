@@ -36,8 +36,8 @@
 <div id="daftar"><p>Memuat pesan...</p></div>
 </main>
 <script>
-// GANTI dengan URL Web App dari Google Apps Script (berakhiran /exec)
-var URL_SCRIPT = "GANTI_DENGAN_URL_APPS_SCRIPT";
+// URL Web App dari Google Apps Script (berakhiran /exec)
+var URL_SCRIPT = "https://script.google.com/macros/s/AKfycby93KBsLfITFBoduWJQS7WyoiOcMCzf4iDqC2Nfm_4pxEbtOqa47U5h9G0Mi1WMYHA/exec";
 
 function esc(s){var d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML;}
 function notif(teks,jenis){var n=document.getElementById('notif');n.hidden=false;n.className=jenis;n.textContent=teks;}
@@ -56,19 +56,4 @@ function muatDaftar(){
 document.getElementById('formTamu').addEventListener('submit',function(e){
   e.preventDefault();
   if(URL_SCRIPT.indexOf('GANTI')===0){notif('Buku tamu belum dihubungkan ke Google Sheets.','err');return;}
-  var f=e.target, tombol=document.getElementById('tombol');
-  var data=new URLSearchParams({nama:f.nama.value.trim(),email:f.email.value.trim(),pesan:f.pesan.value.trim()});
-  tombol.disabled=true;tombol.textContent='Mengirim...';
-  fetch(URL_SCRIPT,{method:'POST',mode:'no-cors',body:data}).then(function(){
-    notif('Terima kasih, pesan Anda sudah tersimpan di buku tamu.','ok');
-    f.reset();
-    setTimeout(muatDaftar,1500);
-  }).catch(function(){
-    notif('Pesan belum terkirim. Periksa koneksi internet lalu coba lagi.','err');
-  }).finally(function(){tombol.disabled=false;tombol.textContent='Kirim ke buku tamu';});
-});
-muatDaftar();
-</script>
-<footer>&copy; 2026 HALT CAFFE. Jl. Contoh No. 123, Surabaya. Buka setiap hari 09.00-22.00 WIB.</footer>
-</body>
-</html>
+  var f=e.target, tombol=document.getElementById('tombol
