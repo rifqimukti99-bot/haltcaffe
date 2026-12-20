@@ -9,20 +9,118 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Newsreader:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+/* Desain cover (hero) */
+.hero{position:relative;overflow:hidden;padding:84px 24px 140px;
+  background:
+    radial-gradient(760px 480px at 76% 42%,#25513f 0%,rgba(22,56,45,0) 65%),
+    linear-gradient(160deg,#1b4535 0%,#16382d 55%,#112c23 100%)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.07) 1.5px,transparent 1.5px);background-size:26px 26px}
+.hero-in{position:relative;z-index:1}
+.hero .btn{box-shadow:0 8px 20px rgba(0,0,0,.28);transition:transform .15s}
+.hero .btn:hover{transform:translateY(-2px)}
+.ring{position:absolute;right:-90px;top:-70px;width:620px;height:620px;pointer-events:none;z-index:0}
+.cup-wrap{position:relative;max-width:380px;width:100%;margin:auto}
+.cup-wrap svg{display:block;width:100%;height:auto;filter:drop-shadow(0 26px 26px rgba(0,0,0,.35));transform:rotate(-4deg)}
+.steam path{animation:uap 4s ease-in-out infinite;transform-box:fill-box}
+.steam path:nth-child(2){animation-delay:.8s}
+.steam path:nth-child(3){animation-delay:1.6s}
+@keyframes uap{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:.6;transform:translateY(-8px)}}
+.wave{position:absolute;left:0;bottom:-1px;width:100%;height:80px;display:block;z-index:1}
+@media(max-width:760px){.hero{padding:56px 24px 110px}.cup-wrap{max-width:270px}.ring{width:420px;height:420px;right:-120px}}
+@media(prefers-reduced-motion:reduce){.steam path{animation:none;opacity:.45}}
+</style>
 </head>
 <body>
 <header><div class="bar">
 <a class="logo" href="index.html"><span class="oct">HALT</span>HALT CAFFE</a>
 <nav aria-label="Menu utama"><a href="index.html" class="aktif">Beranda</a><a href="tentang.html">Tentang Kami</a><a href="layanan.html">Layanan</a><a href="lokasi.html">Lokasi</a><a href="berita.html">Berita</a><a href="hubungi.html">Hubungi Kami</a></nav>
 </div></header>
-<section class="hero"><div class="hero-in">
+
+<section class="hero">
+<svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+  <polygon points="60,4 140,4 196,60 196,140 140,196 60,196 4,140 4,60" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1.2"/>
+  <polygon points="66,26 134,26 174,66 174,134 134,174 66,174 26,134 26,66" fill="none" stroke="rgba(211,54,43,.35)" stroke-width="1" stroke-dasharray="4 5"/>
+</svg>
+<div class="hero-in">
 <div>
 <h1>Menikmati hari Dengan Caraku Sendiri</h1>
 <p>HALT CAFFE adalah tempat singgah untuk secangkir kopi, makanan ringan, dan waktu istirahat dari hari yang sibuk.</p>
 <a class="btn" href="layanan.html">Lihat menu</a>
 </div>
-<div class="stop" role="img" aria-label="Rambu berhenti bertuliskan HALT"><div><b>HALT</b><span>
-</div></section>
+
+<div class="cup-wrap" role="img" aria-label="Cup kopi HALT CAFFE dengan kemasan berlogo rambu HALT">
+<svg viewBox="0 0 400 470" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="badan" x1="0" x2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".55" stop-color="#f1f3ef"/>
+      <stop offset="1" stop-color="#cfd6d0"/>
+    </linearGradient>
+    <linearGradient id="tutup" x1="0" x2="1">
+      <stop offset="0" stop-color="#e2473b"/>
+      <stop offset=".6" stop-color="#d3362b"/>
+      <stop offset="1" stop-color="#a82a21"/>
+    </linearGradient>
+    <linearGradient id="sleeve" x1="0" x2="1">
+      <stop offset="0" stop-color="#6b4731"/>
+      <stop offset=".6" stop-color="#5b3d29"/>
+      <stop offset="1" stop-color="#432b1c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- bayangan alas -->
+  <ellipse cx="200" cy="428" rx="118" ry="16" fill="rgba(0,0,0,.28)"/>
+
+  <!-- biji kopi -->
+  <g fill="#5b3d29">
+    <ellipse cx="82" cy="424" rx="17" ry="11" transform="rotate(-28 82 424)"/>
+    <ellipse cx="322" cy="430" rx="15" ry="10" transform="rotate(24 322 430)"/>
+  </g>
+  <g stroke="#2e1d12" stroke-width="2" fill="none" stroke-linecap="round">
+    <path d="M70 428 Q82 420 94 420" transform="rotate(-28 82 424)"/>
+    <path d="M311 431 Q322 425 333 427" transform="rotate(24 322 430)"/>
+  </g>
+
+  <!-- uap -->
+  <g class="steam" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity=".5">
+    <path d="M162 70 C150 52 176 40 164 20"/>
+    <path d="M200 66 C188 46 214 34 202 12"/>
+    <path d="M238 70 C226 52 252 40 240 20"/>
+  </g>
+
+  <!-- badan cup -->
+  <path d="M110 122 L290 122 L270 396 Q268 414 250 414 L150 414 Q132 414 130 396 Z" fill="url(#badan)"/>
+
+  <!-- sleeve cokelat -->
+  <path d="M116.3 200 L283.7 200 L272.7 340 L127.3 340 Z" fill="url(#sleeve)"/>
+  <path d="M116.3 200 L283.7 200" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
+  <path d="M127.3 340 L272.7 340" stroke="rgba(0,0,0,.25)" stroke-width="2"/>
+
+  <!-- logo rambu HALT -->
+  <polygon points="183.2,226 216.8,226 242,251.2 242,284.8 216.8,310 183.2,310 158,284.8 158,251.2" fill="#d3362b"/>
+  <polygon points="187,232 213,232 236,255 236,281 213,304 187,304 164,281 164,255" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.4"/>
+  <text x="200" y="276" text-anchor="middle" font-family="'Bricolage Grotesque','Arial Black',Arial,sans-serif" font-weight="800" font-size="21" fill="#ffffff">HALT</text>
+  <text x="200" y="330" text-anchor="middle" font-family="'Bricolage Grotesque',Arial,sans-serif" font-weight="700" font-size="9.5" letter-spacing="3" fill="#f1f3ef">HALT CAFFE</text>
+
+  <!-- kilau -->
+  <path d="M124 140 L137 396" stroke="rgba(255,255,255,.7)" stroke-width="5" stroke-linecap="round" fill="none"/>
+
+  <!-- tutup -->
+  <path d="M104 98 L296 98 L290 126 L110 126 Z" fill="url(#tutup)"/>
+  <rect x="94" y="84" width="212" height="18" rx="9" fill="#b62a20"/>
+  <rect x="94" y="84" width="212" height="6" rx="3" fill="rgba(255,255,255,.25)"/>
+  <rect x="150" y="70" width="100" height="18" rx="9" fill="url(#tutup)"/>
+</svg>
+</div>
+</div>
+
+<svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,44 C220,84 470,4 720,34 C970,64 1210,76 1440,22 L1440,80 L0,80 Z" fill="#f1f3ef"/>
+</svg>
+</section>
+
 <main>
 <h2>Kenapa singgah di HALT CAFFE</h2>
 <div class="grid">
@@ -33,6 +131,6 @@
 <h2>Kabar terbaru</h2>
 <p>Menu Kopi Aren sudah tersedia. <a href="berita.html">Baca berita dan promo</a>.</p>
 </main>
-<footer>&copy; 2026 HALT CAFFE.Jl. Raya Darmo No. 45, Surabaya, Jawa Timur Buka setiap hari 10.00-23.00 WIB.</footer>
+<footer>&copy; 2026 HALT CAFFE. Jl. Raya Darmo No. 45, Surabaya, Jawa Timur. Buka setiap hari 10.00-23.00 WIB.</footer>
 </body>
 </html>
