@@ -9,20 +9,93 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Newsreader:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+/* Desain halaman Lokasi */
+.judul{position:relative;overflow:hidden;padding:64px 24px 100px;
+  background:
+    radial-gradient(620px 340px at 82% 40%,#25513f 0%,rgba(22,56,45,0) 65%),
+    linear-gradient(160deg,#1b4535 0%,#16382d 60%,#112c23 100%)}
+.judul::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.07) 1.5px,transparent 1.5px);background-size:26px 26px}
+.judul>div{position:relative;z-index:1}
+.judul .ring{position:absolute;right:-70px;top:-90px;width:420px;height:420px;pointer-events:none}
+.judul .wave{position:absolute;left:0;bottom:-1px;width:100%;height:60px;display:block}
+
+.lokasi{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center}
+.info .box{display:flex;gap:16px;align-items:flex-start;margin-bottom:16px}
+.info .box:last-of-type{margin-bottom:22px}
+.info .box p{margin:0}
+.ikon{flex:none;width:50px;height:50px;background:var(--merah);clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);display:grid;place-items:center}
+.ikon svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tombol{display:flex;flex-wrap:wrap;gap:12px}
+.btn.garis{background:transparent;color:var(--hijau);border:2px solid var(--hijau)}
+.btn.garis:hover{background:var(--hijau);color:#fff}
+
+.ikonfoto{position:relative;margin:0 14px 14px 0}
+.ikonfoto::before{content:"";position:absolute;inset:14px -14px -14px 14px;border:3px solid var(--merah);z-index:0}
+.ikonfoto .bingkai{position:relative;z-index:1;background:var(--hijau);overflow:hidden;box-shadow:0 18px 34px rgba(22,56,45,.2)}
+.ikonfoto img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;object-position:52% 50%}
+.ikonfoto figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:44px 18px 16px;color:#fff;background:linear-gradient(0deg,rgba(17,44,35,.92),rgba(17,44,35,0))}
+.ikonfoto figcaption i{flex:none;width:30px;height:30px;background:var(--merah);clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+.ikonfoto figcaption b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:18px;line-height:1.2}
+.ikonfoto figcaption span{font-size:15px;color:#cfe0d6}
+
+.petawrap{margin-top:12px;border-top:6px solid var(--merah);box-shadow:0 14px 28px rgba(22,56,45,.14);background:#fff}
+.petawrap .peta{display:block;margin:0;height:420px}
+
+@media(max-width:860px){.lokasi{grid-template-columns:1fr;gap:34px}.judul{padding:48px 24px 90px}.petawrap .peta{height:340px}}
+</style>
 </head>
 <body>
 <header><div class="bar">
 <a class="logo" href="index.html"><span class="oct">HALT</span>HALT CAFFE</a>
 <nav aria-label="Menu utama"><a href="index.html">Beranda</a><a href="tentang.html">Tentang Kami</a><a href="layanan.html">Layanan</a><a href="lokasi.html" class="aktif">Lokasi</a><a href="berita.html">Berita</a><a href="hubungi.html">Hubungi Kami</a></nav>
 </div></header>
-<div class="judul"><div><h1>Lokasi</h1><p>Temukan kami di Surabaya</p></div></div>
+
+<div class="judul">
+<svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+  <polygon points="60,4 140,4 196,60 196,140 140,196 60,196 4,140 4,60" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1.2"/>
+  <polygon points="66,26 134,26 174,66 174,134 134,174 66,174 26,134 26,66" fill="none" stroke="rgba(211,54,43,.35)" stroke-width="1" stroke-dasharray="4 5"/>
+</svg>
+<div><h1>Lokasi</h1><p>Temukan kami di Surabaya</p></div>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,34 C260,64 520,2 780,28 C1040,54 1240,56 1440,16 L1440,60 L0,60 Z" fill="#f1f3ef"/>
+</svg>
+</div>
+
 <main>
+<div class="lokasi">
+<div class="info">
 <h2>Alamat</h2>
-<p>Jl. Raya Darmo No. 45, Surabaya, Jawa Timur<br>Buka setiap hari 10.00-23.00 WIB</p>
+<div class="box">
+<div class="ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+<div><h3>Alamat kafe</h3><p>Jl. Raya Darmo No. 45, Surabaya, Jawa Timur</p></div>
+</div>
+<div class="box">
+<div class="ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+<div><h3>Jam buka</h3><p>Buka setiap hari 10.00-23.00 WIB</p></div>
+</div>
+<div class="tombol">
+<a class="btn" href="https://www.google.com/maps/search/?api=1&query=Jl.+Raya+Darmo+No.+45+Surabaya" target="_blank" rel="noopener">Buka di Google Maps</a>
+<a class="btn garis" href="https://www.google.com/maps/dir/?api=1&destination=Jl.+Raya+Darmo+No.+45+Surabaya" target="_blank" rel="noopener">Petunjuk arah</a>
+</div>
+</div>
+
+<figure class="ikonfoto">
+<div class="bingkai">
+<img src="patung-sura-baya.jpg" alt="Patung Sura dan Baya, hiu dan buaya, ikon Kota Surabaya" loading="lazy">
+<figcaption><i></i><div><b>Patung Sura dan Baya</b><span>Ikon Kota Surabaya</span></div></figcaption>
+</div>
+</figure>
+</div>
+
+<h2 style="margin-top:46px">Peta</h2>
+<div class="petawrap">
 <!-- GANTI src di bawah: Google Maps > cari lokasi > Bagikan > Sematkan peta > salin alamat src -->
 <iframe class="peta" title="Peta lokasi HALT CAFFE" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
- src="https://www.google.com/maps?q=Surabaya&output=embed"></iframe>
+ src="https://www.google.com/maps?q=Jl.+Raya+Darmo+No.+45,+Surabaya&output=embed"></iframe>
+</div>
 </main>
-<footer>&copy; 2026 HALT CAFFE.Jl. Raya Darmo No. 45, Surabaya, Jawa Timur Buka setiap hari 10.00-23.00 WIB.</footer>
+<footer>&copy; 2026 HALT CAFFE. Jl. Raya Darmo No. 45, Surabaya, Jawa Timur. Buka setiap hari 10.00-23.00 WIB.</footer>
 </body>
 </html>
