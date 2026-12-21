@@ -9,30 +9,173 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Newsreader:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+/* Desain halaman Hubungi Kami */
+.judul{position:relative;overflow:hidden;padding:64px 24px 100px;
+  background:
+    radial-gradient(620px 340px at 82% 40%,#25513f 0%,rgba(22,56,45,0) 65%),
+    linear-gradient(160deg,#1b4535 0%,#16382d 60%,#112c23 100%)}
+.judul::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.07) 1.5px,transparent 1.5px);background-size:26px 26px}
+.judul>div{position:relative;z-index:1}
+.judul .ring{position:absolute;right:-70px;top:-90px;width:420px;height:420px;pointer-events:none}
+.judul .wave{position:absolute;left:0;bottom:-1px;width:100%;height:60px;display:block}
+
+/* Kartu anggota kelompok */
+.orang{padding:0;overflow:hidden;border-left:1px solid var(--garis);border-top:5px solid var(--merah);transition:transform .15s,box-shadow .15s}
+.orang:hover{transform:translateY(-3px);box-shadow:0 14px 26px rgba(22,56,45,.14)}
+.orang .kepala{display:flex;align-items:center;gap:16px;padding:22px 24px;color:#fff;position:relative;overflow:hidden;
+  background:radial-gradient(260px 120px at 85% 50%,#25513f 0%,rgba(22,56,45,0) 70%),linear-gradient(160deg,#1b4535,#16382d)}
+.orang .kepala::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1.5px,transparent 1.5px);background-size:22px 22px}
+.avatar{position:relative;flex:none;width:60px;height:60px;background:var(--merah);clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);display:grid;place-items:center;color:#fff;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:20px}
+.orang .kepala div{position:relative}
+.orang .kepala h3{color:#fff;font-size:21px;line-height:1.2;margin:0 0 6px}
+.nim{display:inline-block;font-family:'Bricolage Grotesque',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;color:#cfe0d6;border:1.5px solid rgba(255,255,255,.4);border-radius:99px;padding:1px 10px}
+.orang .isi{padding:14px 16px 18px}
+.label{font-family:'Bricolage Grotesque',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;color:var(--merah);margin:6px 8px 6px}
+.kontak{display:flex;align-items:center;gap:14px;padding:9px 8px;text-decoration:none;color:var(--teks);border-radius:6px}
+.kontak:hover{background:rgba(22,56,45,.07)}
+.kontak i{flex:none;width:38px;height:38px;background:rgba(22,56,45,.08);border-radius:50%;display:grid;place-items:center}
+.kontak svg{width:19px;height:19px;fill:none;stroke:var(--hijau);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kontak small{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;color:#5d6b63;line-height:1.2}
+.kontak span{word-break:break-all;font-size:17px}
+
+/* Buku tamu */
+.tamuwrap{display:grid;grid-template-columns:1fr 1.3fr;gap:36px;align-items:start}
+.sambutan{position:relative;overflow:hidden;color:#fff;padding:32px 30px;border-left:8px solid var(--merah);
+  background:radial-gradient(300px 200px at 90% 10%,#25513f 0%,rgba(22,56,45,0) 70%),linear-gradient(160deg,#1b4535,#16382d)}
+.sambutan::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1.5px,transparent 1.5px);background-size:22px 22px}
+.sambutan::after{content:"";position:absolute;right:-30px;bottom:-30px;width:140px;height:140px;background:rgba(211,54,43,.85);clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+.sambutan>*{position:relative;z-index:1}
+.sambutan h3{color:#fff;font-size:26px;line-height:1.2;margin-bottom:10px}
+.sambutan p{color:#cfe0d6;margin:0 0 10px;max-width:34ch}
+.sambutan small{display:block;color:#a9c3b4;font-size:15px;max-width:34ch}
+
+form#formTamu{background:none;border:0;padding:0;max-width:none}
+form#formTamu label{margin-top:0;margin-bottom:6px}
+form#formTamu .baris{margin-bottom:16px}
+form#formTamu input,form#formTamu textarea{margin-top:0;background:#fff;border:1.5px solid #9aa89f;border-radius:6px;padding:12px 14px}
+form#formTamu input:focus,form#formTamu textarea:focus{border-color:var(--merah)}
+
+#daftar{margin-top:12px}
+.tamu{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--garis);border-left:5px solid var(--merah);padding:16px 20px;margin-bottom:12px}
+.tamu i{flex:none;width:44px;height:44px;background:var(--hijau);clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);display:grid;place-items:center;color:#fff;font-style:normal;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:16px}
+.tamu p{margin:4px 0 0;word-break:break-word}
+
+@media(max-width:860px){.tamuwrap{grid-template-columns:1fr}.judul{padding:48px 24px 90px}}
+@media(prefers-reduced-motion:reduce){.orang{transition:none}}
+</style>
 </head>
 <body>
 <header><div class="bar">
 <a class="logo" href="index.html"><span class="oct">HALT</span>HALT CAFFE</a>
 <nav aria-label="Menu utama"><a href="index.html">Beranda</a><a href="tentang.html">Tentang Kami</a><a href="layanan.html">Layanan</a><a href="lokasi.html">Lokasi</a><a href="berita.html">Berita</a><a href="hubungi.html" class="aktif">Hubungi Kami</a></nav>
 </div></header>
-<div class="judul"><div><h1>Hubungi Kami</h1><p>Kami senang mendengar dari Anda</p></div></div>
+
+<div class="judul">
+<svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+  <polygon points="60,4 140,4 196,60 196,140 140,196 60,196 4,140 4,60" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1.2"/>
+  <polygon points="66,26 134,26 174,66 174,134 134,174 66,174 26,134 26,66" fill="none" stroke="rgba(211,54,43,.35)" stroke-width="1" stroke-dasharray="4 5"/>
+</svg>
+<div><h1>Hubungi Kami</h1><p>Kami senang mendengar dari Anda</p></div>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,34 C260,64 520,2 780,28 C1040,54 1240,56 1440,16 L1440,60 L0,60 Z" fill="#f1f3ef"/>
+</svg>
+</div>
+
 <main>
 <h2>Nama Kelompok</h2>
 <div class="grid">
-  <div class="box">
-    <h3>Rifqi Mukti Firjatullah</h3>
-    <small>25120018</small>
-    <p style="margin-top:10px"><b>KONTAK</b><br>
-    Email: <a href="mailto:rifqimukti99@gmail.com">rifqimukti99@gmail.com</a><br>
-    WhatsApp: <a href="https://wa.me/628233889423">0823-3889-423</a><br>
-    Instagram: <a href="https://instagram.com/rffqiii">@rffqiii</a></p>
+
+  <div class="box orang">
+    <div class="kepala">
+      <span class="avatar" aria-hidden="true">RM</span>
+      <div><h3>Rifqi Mukti Firjatullah</h3><span class="nim">25120018</span></div>
+    </div>
+    <div class="isi">
+      <div class="label">KONTAK</div>
+      <a class="kontak" href="mailto:rifqimukti99@gmail.com"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></i><span><small>EMAIL</small>rifqimukti99@gmail.com</span></a>
+      <a class="kontak" href="https://wa.me/628233889423" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></i><span><small>WHATSAPP</small>0823-3889-423</span></a>
+      <a class="kontak" href="https://instagram.com/rffqiii" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></i><span><small>INSTAGRAM</small>@rffqiii</span></a>
+    </div>
   </div>
-  <div class="box">
-    <h3>Dave Ferdinand Luys</h3>
-    <small>25120016</small>
-    <p style="margin-top:10px"><b>KONTAK</b><br>
-    Email: <a href="mailto:daveluys4@gmail.com">daveluys4@gmail.com</a><br>
-    WhatsApp: <a href="https://wa.me/6285236121600">0852-3612-1600</a><br>
-    Instagram: <a href="https://instagram.com/luysdv_2">@luysdv_2</a></p>
+
+  <div class="box orang">
+    <div class="kepala">
+      <span class="avatar" aria-hidden="true">DL</span>
+      <div><h3>Dave Ferdinand Luys</h3><span class="nim">25120016</span></div>
+    </div>
+    <div class="isi">
+      <div class="label">KONTAK</div>
+      <a class="kontak" href="mailto:daveluys4@gmail.com"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></i><span><small>EMAIL</small>daveluys4@gmail.com</span></a>
+      <a class="kontak" href="https://wa.me/6285236121600" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></i><span><small>WHATSAPP</small>0852-3612-1600</span></a>
+      <a class="kontak" href="https://instagram.com/luysdv_2" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></i><span><small>INSTAGRAM</small>@luysdv_2</span></a>
+    </div>
+  </div>
+
+</div>
+
+<h2 style="margin-top:46px">Buku tamu</h2>
+<div class="tamuwrap">
+  <div class="sambutan">
+    <h3>Singgah, lalu tinggalkan pesan</h3>
+    <p>Tulis kesan, saran, atau sekadar sapaan untuk HALT CAFFE. Pesan Anda akan tampil di halaman ini.</p>
+    <small>Email hanya kami simpan dan tidak ditampilkan di website.</small>
+  </div>
+
+  <div>
+    <div id="notif" role="status" hidden></div>
+    <form id="formTamu">
+      <div class="baris"><label for="nama">Nama</label>
+      <input type="text" id="nama" name="nama" maxlength="100" required></div>
+      <div class="baris"><label for="email">Email</label>
+      <input type="email" id="email" name="email" maxlength="100" required></div>
+      <div class="baris"><label for="pesan">Pesan</label>
+      <textarea id="pesan" name="pesan" rows="4" maxlength="1000" required></textarea></div>
+      <button class="btn" id="tombol" type="submit">Kirim ke buku tamu</button>
+    </form>
   </div>
 </div>
+
+<h2 style="margin-top:46px">Pesan dari tamu</h2>
+<div id="daftar"><p>Memuat pesan...</p></div>
+</main>
+
+<script>
+// URL Web App dari Google Apps Script (berakhiran /exec)
+var URL_SCRIPT = "https://script.google.com/macros/s/AKfycby93KBsLfITFBoduWJQS7WyoiOcMCzf4iDqC2Nfm_4pxEbtOqa47U5h9G0Mi1WMYHA/exec";
+
+function esc(s){var d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML;}
+function notif(teks,jenis){var n=document.getElementById('notif');n.hidden=false;n.className=jenis;n.textContent=teks;}
+
+function muatDaftar(){
+  var box=document.getElementById('daftar');
+  if(URL_SCRIPT.indexOf('GANTI')===0){box.innerHTML='<div class="err">Buku tamu belum dihubungkan. Isi URL_SCRIPT di hubungi.html.</div>';return;}
+  fetch(URL_SCRIPT).then(function(r){return r.json();}).then(function(data){
+    if(!data.length){box.innerHTML='<p>Belum ada pesan. Jadilah tamu pertama.</p>';return;}
+    box.innerHTML=data.map(function(t){
+      var awal=esc(String(t.nama||'?').trim().charAt(0).toUpperCase());
+      return '<div class="tamu"><i>'+awal+'</i><div><b>'+esc(t.nama)+'</b><small>'+esc(t.tanggal)+'</small><p>'+esc(t.pesan)+'</p></div></div>';
+    }).join('');
+  }).catch(function(){box.innerHTML='<div class="err">Daftar pesan gagal dimuat. Coba muat ulang halaman.</div>';});
+}
+
+document.getElementById('formTamu').addEventListener('submit',function(e){
+  e.preventDefault();
+  if(URL_SCRIPT.indexOf('GANTI')===0){notif('Buku tamu belum dihubungkan ke Google Sheets.','err');return;}
+  var f=e.target, tombol=document.getElementById('tombol');
+  var data=new URLSearchParams({nama:f.nama.value.trim(),email:f.email.value.trim(),pesan:f.pesan.value.trim()});
+  tombol.disabled=true;tombol.textContent='Mengirim...';
+  fetch(URL_SCRIPT,{method:'POST',mode:'no-cors',body:data}).then(function(){
+    notif('Terima kasih, pesan Anda sudah tersimpan di buku tamu.','ok');
+    f.reset();
+    setTimeout(muatDaftar,1500);
+  }).catch(function(){
+    notif('Pesan belum terkirim. Periksa koneksi internet lalu coba lagi.','err');
+  }).finally(function(){tombol.disabled=false;tombol.textContent='Kirim ke buku tamu';});
+});
+muatDaftar();
+</script>
+<footer>&copy; 2026 HALT CAFFE. Jl. Raya Darmo No. 45, Surabaya, Jawa Timur. Buka setiap hari 10.00-23.00 WIB.</footer>
+</body>
+</html>
